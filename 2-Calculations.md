@@ -8,6 +8,7 @@ Another function that people frequently ask for is simple calculation. As said i
 ```
 
 This is what you should see when running it:
+
 ![Calculations](images/Calculations.png)
 
 The `Calculate` function delivers a double result, but it can handle integer functions as the modulo (%). Other supported functions are +, -, * and /.
@@ -16,6 +17,7 @@ There is a similar function `IsTrue` which delivers a `Boolean` result. Let’s 
 |ensure|is true  |$b>$a       |
 ```
 We then should see as a result:
+
 ![Is True](images/IsTrue.png)
 
 In many cases this will be sufficient, but there are times you want a bit more control about which data type is being returned. This is when you can use the Evaluate As function. Here is an example showing when this matters:
@@ -29,6 +31,7 @@ The evaluate parser considers numbers with a decimal point to be `decimal` type.
 Numbers without decimal points are first tried as `integer`, then `long` and if that doesn't work `double`. So the first argument in the second example is evaluated as `double` (too long for a long), which makes the addition return a `double`, which loses precision. Then the `double` result is cast back to `decimal`. So you will get a slightly unexpected result.
 
 The third row is evaluated as `decimal`, and then the result of the addition (which was still precise) is converted to a `double` (so loses its precision).
+
 ![Precision](images/Precision.png)
 
 The supported data types are `bool`, `Date`, `decimal`, `double`, `int`, `long` and `string`. Here are a few of the data types we didn’t show yet in action:
@@ -41,6 +44,7 @@ The supported data types are `bool`, `Date`, `decimal`, `double`, `int`, `long` 
 |check |echo    |$date                |1995-05-09T00:00:00|
 ```
 Running it should give this result:
+
 ![Other Data Types](images/OtherDataTypes.png)
 
 For strings, a few simple functions are supported: concatenation (+), `substring`, and `trim` (removing leading and trailing spaces). Notice how the parser uses the hash (`#`) symbol to indicate a date. And we already saw the `Echo` function before.
