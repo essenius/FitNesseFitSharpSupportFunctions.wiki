@@ -228,5 +228,5 @@ The script for this is:
 |show|graph|!{width:640, height:360, starttime:!-2016-12-27T12:04-!, endtime:!-2016-12-27T12:08-!, min:1.25}|
 ```
 
-We use the !- -! notation in the start and end times to make sure that FitNesse doesn’t interpret the colons in the timestamp as dictionary separators.
+We use the `!-` `-!` notation in the start and end times to make sure that FitNesse doesn’t interpret the colons in the timestamp as dictionary separators.
 
