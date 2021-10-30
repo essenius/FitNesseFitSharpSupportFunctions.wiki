@@ -34,10 +34,9 @@ To work around this, I made a few simple fixture functions which I included in t
 |check             |Date |$nextSolarEclipse|formatted|dd-MMM-yyyy|21-Aug-2017|
 ```
 
-As you can see, you can use float (or, more precisely, double) values to add a certain number of days or hours to the current date (`Today`) or current date/time (`Now`). These tokens are not case sensitive. Other options are today in UTC (`UtcToday`) and current date/time in UTC (`UtcNow`). You can display any date in any format. You can also create symbols containing specific dates, and create dates relative to those as well. If you assign a date to a variable, the default way of displaying is the sortable format.
+As you can see, you can use float (or, more precisely, double) values to add a certain number of days or hours to a date. This can be a parseable string representation of a date, the current date (`Today`) or current date/time (`Now`). These tokens are not case sensitive. Other options are today in UTC (`UtcToday`) and current date/time in UTC (`UtcNow`). You can display any date in any format. You can also create symbols containing specific dates, and create dates relative to those as well. If you assign a date to a variable, the default way of displaying is the sortable format.
 
 ![Date functions](images/DateFunctions.png)
-
 
 ## Tick Values
 
@@ -64,3 +63,20 @@ Here is what you should see when you run the test:
 ![Ticks Example](images/TicksExample.png)
 
 Note that there is a peculiarity in FitNesse when you use comparison operators in check - FitNesse converts the numbers to doubles before the comparison. So FitNesse may see two very large long integers with a very slight difference as identical, since the conversion to double reduces the precision. That is why there is also the Ticks Between And function - generally the difference between two dates results in much lower tick values, that do not suffer from precision loss when converted to doubles.
+
+## Date Format
+
+It is possible to get or set the date format in use. 
+
+```
+|script         |common functions                                           |
+|set date format|M/d/yyyy h:mm:ss tt                                        |
+|$inputDate1=   |Parse        |12/3/2017 2:54:39 AM                         |
+|$inputDate2=   |Parse        |2/2/2017 2:53 AM                             |
+|check          |ticks between|$inputDate1|and      |$inputDate2|<0         |
+|check          |date         |$inputDate2|formatted|dd-MMM-yyyy|02-Feb-2017|
+|set date format|$format                                                    |
+```
+
+DateFormatFunctions
+![Date Format Functions](images/DateFormatFunctions.png)

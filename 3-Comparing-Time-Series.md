@@ -19,6 +19,7 @@ If you design a system, you want to validate that your system delivers the right
 Executing these kinds of tests manually is very tedious work, and humans are also not very good at it – it is not easy to identify threshold errors from pages full of data points. So automating these tests makes a lot of sense. We would like to make these tests as re-usable as possible, so we want to use FitNesse to do this, with standard fixtures. The `SupportFunctions` assembly was extended to provide that capability. 
 
 ## Comparing Floating Point Time Series Data Using CSV Files 
+
 Simulation results are often recorded as CSV files, so we want to ensure that we can use those as sources. Let’s have a look how that works. Here is how you specify a simple test. 
 
 ```

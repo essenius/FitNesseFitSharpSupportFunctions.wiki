@@ -1,4 +1,7 @@
-Another function that people frequently ask for is simple calculation. As said in the previous section, you need to be careful with this kind of functions since before you know it you rebuild the logic you want to test in your test cases, and then you are not really testing anything. But in some cases, it can be really useful. Here is a test page with some simple calculations:
+## Calculate
+
+A function that people frequently ask for is simple calculation. As said in the previous section, you need to be careful with this kind of functions since before you know it you rebuild the logic you want to test in your test cases, and then you are not really testing anything. But in some cases, it can be really useful. Here is a test page with some simple calculations:
+
 ```
 |script|common functions      |
 |check |calculate|1/3  |~=0.33|
@@ -11,7 +14,7 @@ This is what you should see when running it:
 
 ![Calculations](images/Calculations.png)
 
-The `Calculate` function delivers a double result, but it can handle integer functions as the modulo (%). Other supported functions are +, -, * and /.
+The `Calculate` function delivers a double result, but it can handle integer functions as the modulo (`%`). Other supported functions are `+`, `-`, `*` and `/`.
 There is a similar function `IsTrue` which delivers a `Boolean` result. Let’s add the following line:
 ```
 |ensure|is true  |$b>$a       |
@@ -20,7 +23,7 @@ We then should see as a result:
 
 ![Is True](images/IsTrue.png)
 
-In many cases this will be sufficient, but there are times you want a bit more control about which data type is being returned. This is when you can use the Evaluate As function. Here is an example showing when this matters:
+In many cases this will be sufficient, but there are times you want a bit more control about which data type is being returned. This is when you can use the `Evaluate As` function. Here is an example showing when this matters:
 ```
 |script|common functions                                                                   |
 |check |evaluate|9999999999999999999999999998. + 1|as|decimal|9999999999999999999999999999 |
@@ -47,4 +50,20 @@ Running it should give this result:
 
 ![Other Data Types](images/OtherDataTypes.png)
 
-For strings, a few simple functions are supported: concatenation (+), `substring`, and `trim` (removing leading and trailing spaces). Notice how the parser uses the hash (`#`) symbol to indicate a date. And we already saw the `Echo` function before.
+For strings, a few simple functions are supported: `concatenate`, `substring`, and `trim` (removing leading and trailing spaces). Notice how the evaluate parser uses the hash (`#`) symbol to indicate a date. And we already saw the `Echo` function before.
+
+## Using C# Reflection
+
+If you need more calculation or string handling power than these simple fixtures can provide, you can also us a fixture that utilizes reflection to call C# functions.
+You are responsible yourself that you are using existing functions with the right number of parameters and the correct casing. Below table shows a few examples.
+As said before, use this with care. Do not recreate the logic that your tests are intended to verify this way.
+
+```
+!|script|Reflection Functions         |
+|check|get|Substring(3,2)|of|abcdef|de|
+|check|get|Int.MaxValue  |2147483647  |
+|check|get|Math.Sqrt(49) |7           |
+|check|get|Math.Sqrt     |of|16.0  |4 |
+```
+
+![Reflection Functions](images/ReflectionFunctions.png)
