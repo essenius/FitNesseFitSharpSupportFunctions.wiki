@@ -87,7 +87,7 @@ Example:|\| Set Page Root \| http://localhost:8080/DataStore \|
 Description:|Remove a key/value pair from the dictionary
 In:|key
 Out:|-
-Example:|\| Remove\| MyKey \| 
+Example:|\| Remove \| MyKey \| 
 Note:|If the parameter is omitted, the default file is deleted. This function is useful when you use dictionaries for temporary storage.
 
 ||Save File|
@@ -139,7 +139,7 @@ The Reflection Functions fixture gives access to C# members (i.e. fields, proper
 Description:|Get the value of a member of an entity. If entity not specified, it expects a static class specification
 In:|member [, entity]
 Out:|the value of the member
-Example:|\|check\|get\|Substring(3,2)\|of\|abcdef\|de\|<br/>\|check\|get\|Int.MaxValue  \|2147483647  \|<br/>\|check\|get\|Math.Sqrt(49) \|7           \|<br/>\|check\|get\|Math.Sqrt     \|of\|16.0  \|4 \|
+Example:|\| check \| get \| Substring(3,2) \| of \| abcdef \| de \|<br/>\| check \|get \| Int.MaxValue \| 2147483647 \|<br/>\| check \| get \| Math.Sqrt(49) \| 7           \|<br/>\| check \| get \| Math.Sqrt \| of \| 16.0  \| 4 \|
 Notes:|No expressions are possible; it’s just getting the member values. If a method has no parameters, do not use parentheses (it would be interpreted as a parameter with an empty string)
 
 ## Stopwatch
@@ -150,7 +150,7 @@ While FitNesse was designed for functional testing, it is also very well possibl
 Description:|Return the elapsed time in seconds of a stopwatch
 In:|stopwatch ID (string)
 Out:|elapsed seconds (double)
-Example:|\| check \| read stopwatch \| PerformanceTest1 \| `<1` \|
+Example:|\| check \| read stopwatch \| PerformanceTest1 \| <1 \|
 
 ||Reset Stopwatch|
 --|:--
@@ -178,7 +178,7 @@ Example:|\| start stopwatch \| PerformanceTest1 \|
 Description:|Stop a stopwatch and return elapsed time in seconds
 In:|stopwatch ID (string)
 Out:|-
-Example:|\| check \| stop stopwatch \| PerformanceTest1 \| `< 1` \|
+Example:|\| check \| stop stopwatch \| PerformanceTest1 \| < 1 \|
 
 ## Test Control
 Sometimes it makes sense to stop processing a test page, e.g. because an exception has occurred that makes it useless to continue. An example could be if you can’t reach the database containing the data you need to test with. That is why FitNesse supports the `StopTestException`. If a fixture throws that exception, it won’t run any further tests on the page. You can force a `StopTestException` via the Test Control functions. Similarly, FitNesse also supports the `StopSuiteException` which makes it ignore the rest of the currently executed suite.
@@ -204,7 +204,9 @@ In:|-
 Out:|-
 Example:|\| stop test if \| $condition \| 
 
-||Stop Test If Not|Throw a StopTestException if the parameter evaluates to false, or if it can’t be parsed as Boolean
+||Stop Test If Not|
+--|:--
+Description:|Throw a StopTestException if the parameter evaluates to false, or if it can’t be parsed as Boolean
 In:|-
 Out:| -
 Example:|\| stop test if not \| $condition \| 
