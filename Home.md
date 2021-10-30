@@ -7,3 +7,10 @@ Available functions:
 * [Date and time](1-Date-And-Time-Functions)
 * [Calculations](2-Calculations)
 * [Comparing Time Series](3-Comparing-Time-Series)
+* [Persisting Dictionaries in Pages](4-Persisting-Dictionaries-In-Pages)
+* [Persisting Dictionaries in JSON Files](5-Persisting-Dictionaries-In-JSON-Files)
+* [StopWatch And Test Control](6-StopWatch-And-Test-Control)
+* Reference
+    * [Common Functions](7-Reference-Common-Functions)
+    * [Time Series](8-Reference-Time-Series)
+    * [Other](9-Reference-Other)
