@@ -5,7 +5,7 @@ There are some functions that test cases need over and over. The SupportFunction
 Available functions:
 
 * [Date and time](1-Date-And-Time-Functions)
-* [Calculations](2-Calculations)
+* [Calculations](2-Calculations-And-String-Manipulations)
 * [Comparing Time Series](3-Comparing-Time-Series)
 * [Persisting Dictionaries in Pages](4-Persisting-Dictionaries-In-Pages)
 * [Persisting Dictionaries in JSON Files](5-Persisting-Dictionaries-In-JSON-Files)
