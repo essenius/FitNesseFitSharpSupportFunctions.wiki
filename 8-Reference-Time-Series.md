@@ -32,7 +32,9 @@ Out:|File name in use, or null if not using a file.
 Example:|\| Set Path \| MyData.csv \| 
 Note:|If a new path is specified, it will not be loaded by default. 
 
-||Timestamp Column|Specify the name of the column holding the timestamp values
+||Timestamp Column|
+--|:--
+Description:|Specify the name of the column holding the timestamp values
 In:|column header
 Out:|-
 Example:|\| Set Timestamp Column \| DateAndTime \| 
@@ -49,7 +51,7 @@ Note:|If this command is omitted, the default `Value` is used (casing doesn’t 
 ### Decision table interface
 The decision table interface allows you to specify a series of data points:
 ```
-|Decision: Time Series|
+|Decision: Time Series  |
 |Timestamp|Value|Is Good|
 ```
 
