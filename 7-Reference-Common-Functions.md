@@ -36,7 +36,7 @@ Example:|\| check \| concatenate \| [alpha, bet] \| alphabet \|
 Description:|Get or set the default date format
 In:|date format to be used as default
 Out:|default date format currently in use
-Example:|\| set date format \| yyyy-MM-dd HH:mm:ss.ffffff \|<cr/>\|$format= \| date format \|
+Example:|\| set date format \| yyyy-MM-dd HH:mm:ss.ffffff \|<br/>\|$format= \| date format \|
 Note:|Formatting follows the standard .Net conventions
 
 ||Date Formatted|
@@ -61,10 +61,10 @@ Synonym:|CloneSymbol (required by FitNesse to enable use of symbols in decision 
 Description:|Evaluate an expression [and return the result as a specified type]
 In:|expression [, return type]
 Out:|the result of the evaluation
-Example:|\| $var= \| evaluate \| 'abcd' + 'ef'              \|<cr/>\| check \| evaluate \| substring('$var',1,2) \| ab \|<cr/>\| check \| len('$var')                      \| 6  \|
-Supported types:|bool, date, decimal, double, int, long, string, and the full names of standard .Net types as System.String, System.Int32, System.DateTime.
-Supported operations:|addition (+), subtraction (-), multiplication (*), division (/), and modulo (%).
-Supported functions:|LEN(expresssion), ISNULL(expression, replacement), IIF(expression, truevalue, falsevalue), TRIM(expression), SUBSTRING(expression, start , length)
+Example:|\| $var= \| evaluate \| 'abcd' + 'ef'              \|<br/>\| check \| evaluate \| substring('$var',1,2) \| ab \|<br/>\| check \| len('$var')                      \| 6  \|
+Supported types:|`bool`, `date`, `decimal`, `double`, `int`, `long`, `string`, and the full names of standard .Net types as `System.String`, `System.Int32`, `System.DateTime`.
+Supported operations:|addition (`+`), subtraction (`-`), multiplication (`*`), division (`/`), and modulo (`%`).
+Supported functions:|`LEN(expresssion)`, `ISNULL(expression, replacement)`, `IIF(expression, truevalue, falsevalue)`, `TRIM(expression)`, `SUBSTRING(expression, start , length)`
 
 ||Is True|
 --|:--
@@ -88,7 +88,7 @@ Example:|check \| leftmost \| 5 \| of \| alphabet \| alpha \|
 Description:|Parse a string into a Date object
 In:|string representing a date/time value
 Out:|date object representing the input value
-Example:|\| $SolarEclipse=    \|Parse \| 21 Aug 2017        \|<cr/>\| $now=             \|Parse \| now                \|<vr/>\| $IndependenceDay= \|Parse \| 560295360000000000 \|
+Example:|\| $SolarEclipse=    \|Parse \| 21 Aug 2017        \|<br/>\| $now=             \|Parse \| now                \|<br/>\| $IndependenceDay= \|Parse \| 560295360000000000 \|
 Note:|`Today` will return the current date (0:00 hours); `Now` will return current date and time. `UtcToday` will return the current date in UTC, and `UtcNow` will return the current date and time in UTC. If the input can be converted into a long, the input is assumed to be in Ticks (current time zone). Otherwise, the date should be an unambiguous date format. Safest is to use the sortable format (as per default)
 
 ||Parse Formatted|
@@ -96,8 +96,8 @@ Note:|`Today` will return the current date (0:00 hours); `Now` will return curre
 Description:|Parse a value into a Date using a specific date format
 In:|string representing a date/time value, string representing format to be used
 Out:|date object representing the input value
-Example:|\| $SolarEclipse=    \|Parse\|09/21/2017\|formatted|MM/dd/yyyy \|
-Notes:|If the date is not in the specified format, the function will throw a `FormatException`. Date/time formatting follows the standard .Net convention.
+Example:|\| $SolarEclipse=    \|Parse\|09/21/2017\|formatted\|MM/dd/yyyy \|
+Notes:|If the date is not in the specified format, the function will throw a `FormatException`.<br/>Date/time formatting follows the standard .Net convention.
 
 ||Regex Escape|
 --|:--
@@ -144,7 +144,7 @@ Description:|Return the difference in ticks between the input date and the curre
 In:|start date/time
 Out:|long integer representing the elapsed time in Ticks
 Example:|\| $TicksSinceMidnight= \| Ticks Since \| today \|
-Note:|Shorthand for Ticks Between And with second parameter now
+Note:|Shorthand for `Ticks Between And` with second parameter now
 
 ||To Local|
 --|:--
@@ -175,7 +175,9 @@ Out:|trimmed string
 Example:|\| check \| To Ticks \| $IndependenceDay \| 560295360000000000 \|
 Note:|Can be useful if evaluations result in values with leading or trailing spaces, since FitNesse always expects trimmed strings to compare with.
 
-||Wait Seconds|Wait the specified number of seconds
+||Wait Seconds|
+--|:--
+Description:|Wait the specified number of seconds
 In:|number of seconds to wait
 Out:| -
 Example:|\| Wait \| 0.5 \| secondss \|
