@@ -15,6 +15,8 @@ This is what you should see when running it:
 ![Calculations](images/Calculations.png)
 
 The `Calculate` function delivers a double result, but it can handle integer functions as the modulo (`%`). Other supported functions are `+`, `-`, `*` and `/`.
+
+## Is True
 There is a similar function `IsTrue` which delivers a `Boolean` result. Let’s add the following line:
 ```
 |ensure|is true  |$b>$a       |
@@ -22,6 +24,8 @@ There is a similar function `IsTrue` which delivers a `Boolean` result. Let’s 
 We then should see as a result:
 
 ![Is True](images/IsTrue.png)
+
+## Evaluate [As]
 
 In many cases this will be sufficient, but there are times you want a bit more control about which data type is being returned. This is when you can use the `Evaluate As` function. Here is an example showing when this matters:
 ```
@@ -50,7 +54,7 @@ Running it should give this result:
 
 ![Other Data Types](images/OtherDataTypes.png)
 
-For strings, a few simple functions are supported: `concatenate`, `substring`, and `trim` (removing leading and trailing spaces). Notice how the evaluate parser uses the hash (`#`) symbol to indicate a date. And we already saw the `Echo` function before.
+For strings, a few simple functions are supported: `concatenate`, `substring`, and `trim` (removing leading and trailing spaces). Notice how the evaluate parser uses the hash (`#`) symbol to indicate a date. And we already saw the `Echo` function before. Furthermore, the functions `Regex Escape` and `Regex Unescape` are available, which escape characters in a string that need escaping for a regular expression and the other way around.
 
 ## Using C# Reflection
 
@@ -59,11 +63,13 @@ You are responsible yourself that you are using existing functions with the righ
 As said before, use this with care. Do not recreate the logic that your tests are intended to verify this way.
 
 ```
-!|script|Reflection Functions         |
-|check|get|Substring(3,2)|of|abcdef|de|
-|check|get|Int.MaxValue  |2147483647  |
-|check|get|Math.Sqrt(49) |7           |
-|check|get|Math.Sqrt     |of|16.0  |4 |
+!|script|Reflection Functions                              |
+|check  |get|Substring(3,2)|of         |abcdef|de          |
+|check  |get|Int.MaxValue  |2147483647                     |
+|check  |get|Math.Sqrt(49) |7                              |
+|check  |get|Math.Sqrt     |of         |16.0  |4           |
+|check  |get|Substring     |with params|[3, 2]|of|abcdef|de|
+|check  |get|Math.Sqrt     |with params|[64]  |8           |
 ```
 
 ![Reflection Functions](images/ReflectionFunctions.png)
