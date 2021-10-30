@@ -77,7 +77,9 @@ Out:|whether or not successful
 Example:|\| Load Table \| Main \| From \| TestData \| 
 Note:|The dictionary is cleared before the load, so if the operation fails, the dictionary is empty
 
-||Page Root|Set or get the page root when using persistence to FitNesse pages
+||Page Root|
+--|:--
+Description:|Set or get the page root when using persistence to FitNesse pages
 In:|Page root to be used
 Out:|Page root in use
 Example:|\| Set Page Root \| http://localhost:8080/DataStore \| 
