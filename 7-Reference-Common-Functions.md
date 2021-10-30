@@ -180,5 +180,5 @@ Note:|Can be useful if evaluations result in values with leading or trailing spa
 Description:|Wait the specified number of seconds
 In:|number of seconds to wait
 Out:| -
-Example:|\| Wait \| 0.5 \| secondss \|
+Example:|\| Wait \| 0.5 \| seconds \|
 Note:|Should be a last resort, it’s typically better to wait on events (e.g. element appearance)
