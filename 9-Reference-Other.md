@@ -84,13 +84,12 @@ In:|Page root to be used
 Out:|Page root in use
 Example:|\| Set Page Root \| http://localhost:8080/DataStore \| 
 
-||Remove|
+||Remove [From|
 --|:--
 Description:|Remove a key/value pair from the dictionary
-In:|key
+In:|key [,dictionary]
 Out:|-
 Example:|\| Remove \| MyKey \| 
-Note:|If the parameter is omitted, the default file is deleted. This function is useful when you use dictionaries for temporary storage.
 
 ||Save File|
 --|:--
@@ -136,13 +135,13 @@ Note:|if  computer name is not specified, will take the current machine
 ## Reflection Functions
 The Reflection Functions fixture gives access to C# members (i.e. fields, properties or methods) of parameters and static classes via reflection. 
 
-||Get [Of]|
+||Get [With Params][Of]|
 --|:--
 Description:|Get the value of a member of an entity. If entity not specified, it expects a static class specification
-In:|member [, entity]
+In:|member [,params][,entity]
 Out:|the value of the member
-Example:|\| check \| get \| Substring(3,2) \| of \| abcdef \| de \|<br/>\| check \|get \| Int.MaxValue \| 2147483647 \|<br/>\| check \| get \| Math.Sqrt(49) \| 7           \|<br/>\| check \| get \| Math.Sqrt \| of \| 16.0  \| 4 \|
-Notes:|No expressions are possible; it’s just getting the member values. If a method has no parameters, do not use parentheses (it would be interpreted as a parameter with an empty string)
+Example:|\| check \| get \| Substring(3,2) \| of \| abcdef \| de \|<br/>\| check \|get \| Int.MaxValue \| 2147483647 \|<br/>\| check \| get \| Math.Sqrt(49) \| 7           \|<br/>\| check \| get \| Math.Sqrt \| of \| 16.0  \| 4 \|<br/>\| check \| get \| Math.Sqrt \| with params \| [64] \| 8 \| <br/>\| check \| get \| Substring \| with params \| [3, 2] \| of \| abcdef \| de \| 
+Notes:|No expressions are possible; it’s just getting the member values. If a method has no parameters, do not use parentheses (it would be interpreted as a parameter with an empty string)<br/>Params are parameters for the method (in FitNesse array format)
 
 ## Stopwatch
 While FitNesse was designed for functional testing, it is also very well possible to measure performance of test steps, and e.g. make a test fail if it takes too long to run a scenario. For that, the Stopwatch fixture is available. It is most conveniently used as a library. You can use multiple stopwatches; they are identified by a string.

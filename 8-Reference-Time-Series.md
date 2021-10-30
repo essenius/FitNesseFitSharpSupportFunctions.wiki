@@ -16,6 +16,12 @@ Out:|-
 Example:|\| Set Is Good Column \| Quality \| 
 Note:|If this command is omitted, the default `IsGood` is used (casing doesn’t matter).
 
+||File Name|
+--|:--
+Description:|The name of the loaded file
+In:|-
+Out:|The file name
+
 ||Load|
 --|:--
 Description:|Load the file specified by Path. Does nothing if Path is null or empty.
@@ -139,7 +145,6 @@ Description:|The tolerance used in the comparison
 In:|-
 Out:|tolerance used
 Example:|\| Show \| Used Tolerance \| 
-
 
 
 ### Graph parameters
