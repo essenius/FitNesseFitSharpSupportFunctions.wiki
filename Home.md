@@ -17,4 +17,4 @@ Available functions:
     * [Time Series](8-Reference-Time-Series)
     * [Other](9-Reference-Other)
 
-[Acceptance Testing Wiki](https://github.com/essenius/AcceptanceTesting/wiki)
+[Acceptance Testing Wiki](../../AcceptanceTesting/wiki)
