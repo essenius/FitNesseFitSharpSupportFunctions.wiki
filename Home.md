@@ -14,7 +14,7 @@ Available functions:
 * [StopWatch And Test Control](6-StopWatch-And-Test-Control)
 * Reference
     * [Common Functions](7-Reference-Common-Functions)
-
-[Acceptance Testing Wiki](https://github.com/essenius/AcceptanceTesting/wiki)
     * [Time Series](8-Reference-Time-Series)
     * [Other](9-Reference-Other)
+
+[Acceptance Testing Wiki](https://github.com/essenius/AcceptanceTesting/wiki)
