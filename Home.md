@@ -1,8 +1,8 @@
-Welcome to the FitNesseFitSharpSupportFunctions wiki!
+Welcome to the FitNesse/FitSharp Support Functions wiki!
 
 ## Common Fixture Functions
 
-There are some functions that test cases need over and over. The `SupportFunctions` assembly was created to provide some of those. A good example of such a frequently used function `Echo`, which is very useful to assign a value to a symbol. It simply returns its input parameter. [This repo](..) contains the source code for that assembly. 
+If you're automating your acceptance tests with FitNesse and FitSharp, chances are that there are capabilities you need over and over. The `SupportFunctions` assembly was created to provide some of those. A good example of such a frequently used function `Echo`, which is very useful to assign a value to a symbol. It simply returns its input parameter. [This repo](..) contains the source code for that assembly. 
 
 Available functions:
 
